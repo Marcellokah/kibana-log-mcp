@@ -1,0 +1,20 @@
+{
+  "baseUrl": "https://kibana.example.com",
+  "username": "log-reader",
+  "defaultEnv": "dev",
+  "environments": {
+    "dev": { "index": "my-app-dev-*", "namespace": "my-app-dev" },
+    "test": { "index": "my-app-test-*", "namespace": "my-app-test" },
+    "uat": { "index": "logs-my-app.uat-*", "namespace": "my-app-uat" }
+  },
+  "subsystemLabel": "app.kubernetes.io/component",
+  "noiseFilter": {
+    "mustExists": ["app.level"],
+    "mustNot": [
+      { "terms": { "app.path": ["/healthcheck", "/metrics"] } },
+      { "terms": { "app.tags": ["heartbeat"] } },
+      { "match_phrase": { "message": "connection pool refreshed" } },
+      { "wildcard": { "app.msg": { "value": "[cache hit]*" } } }
+    ]
+  }
+}

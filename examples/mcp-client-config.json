@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "kibana-logs": {
+      "command": "node",
+      "args": ["/absolute/path/to/kibana-log-mcp/server.mjs"],
+      "env": {
+        "KIBANA_ENV_FILE": "~/.config/kibana-log-mcp/.env",
+        "KIBANA_CONFIG_FILE": "~/.config/kibana-log-mcp/config.json"
+      }
+    }
+  }
+}

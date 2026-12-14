@@ -1,0 +1,42 @@
+{
+  "name": "kibana-log-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for searching Kubernetes application logs through Kibana's Discover search API (works with read-only Kibana roles).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Marcell Almási",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "kibana",
+    "elasticsearch",
+    "logs",
+    "kubernetes"
+  ],
+  "bin": {
+    "kibana-log-mcp": "./server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
+  }
+}
