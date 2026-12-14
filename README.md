@@ -35,7 +35,7 @@ The formatter expects [Pino](https://getpino.io)-style JSON logs under an `app` 
 Requires Node.js 22 or newer.
 
 ```bash
-git clone https://github.com/<you>/kibana-log-mcp.git
+git clone https://github.com/Marcellokah/kibana-log-mcp.git
 cd kibana-log-mcp
 npm ci
 ```
